@@ -1,0 +1,1325 @@
+    /* Force remove box, background, border from video player */
+    .gallery-item,
+    .gallery-item video {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .player-info-wrapper {
+      position: relative;
+      bottom: 0;
+      margin-top: 0;
+      margin-bottom: 0.6rem;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      z-index: 10;
+      padding-top: var(--below-media-gap, 1.2rem);
+      transform: translateY(calc(var(--media-nudge-y) + 1.6rem));
+    }
+  .player-btn img[alt="Playlist"] {
+    width: 16px !important;
+    height: 16px !important;
+  }
+  /* Slide+Fade transition for page change */
+  .slidefade-left-enter {
+    transform: translateX(100%);
+    opacity: 0;
+    z-index: 2;
+  }
+  .slidefade-left-enter-active {
+    transform: translateX(0);
+    opacity: 1;
+    transition: transform 0.7s cubic-bezier(.4,2,.6,1), opacity 0.7s cubic-bezier(.4,2,.6,1);
+    z-index: 2;
+  }
+  .slidefade-left-exit {
+    transform: translateX(0);
+    opacity: 1;
+    z-index: 1;
+  }
+  .slidefade-left-exit-active {
+    transform: translateX(-100%);
+    opacity: 0;
+    transition: transform 0.7s cubic-bezier(.4,2,.6,1), opacity 0.7s cubic-bezier(.4,2,.6,1);
+    z-index: 1;
+  }
+
+  .slidefade-right-enter {
+    transform: translateX(-100%);
+    opacity: 0;
+    z-index: 2;
+  }
+  .slidefade-right-enter-active {
+    transform: translateX(0);
+    opacity: 1;
+    transition: transform 0.7s cubic-bezier(.4,2,.6,1), opacity 0.7s cubic-bezier(.4,2,.6,1);
+    z-index: 2;
+  }
+  .slidefade-right-exit {
+    transform: translateX(0);
+    opacity: 1;
+    z-index: 1;
+  }
+  .slidefade-right-exit-active {
+    transform: translateX(100%);
+    opacity: 0;
+    transition: transform 0.7s cubic-bezier(.4,2,.6,1), opacity 0.7s cubic-bezier(.4,2,.6,1);
+    z-index: 1;
+  }
+  /* Slide transition for page change */
+  .slide-left-enter {
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 2;
+  }
+  .slide-left-enter-active {
+    transform: translateX(0);
+    transition: transform 0.6s cubic-bezier(.4,2,.6,1);
+    z-index: 2;
+  }
+  .slide-left-exit {
+    transform: translateX(0);
+    opacity: 1;
+    z-index: 1;
+  }
+  .slide-left-exit-active {
+    transform: translateX(-100%);
+    transition: transform 0.6s cubic-bezier(.4,2,.6,1);
+    z-index: 1;
+  }
+
+  .slide-right-enter {
+    transform: translateX(-100%);
+    opacity: 1;
+    z-index: 2;
+  }
+  .slide-right-enter-active {
+    transform: translateX(0);
+    transition: transform 0.6s cubic-bezier(.4,2,.6,1);
+    z-index: 2;
+  }
+  .slide-right-exit {
+    transform: translateX(0);
+    opacity: 1;
+    z-index: 1;
+  }
+  .slide-right-exit-active {
+    transform: translateX(100%);
+    transition: transform 0.6s cubic-bezier(.4,2,.6,1);
+    z-index: 1;
+  }
+  /* Slide transition for page change */
+  .slide-left-enter {
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 2;
+  }
+  .slide-left-enter-active {
+    transform: translateX(0);
+    transition: transform 0.6s cubic-bezier(.4,2,.6,1);
+    z-index: 2;
+  }
+  .slide-left-exit {
+    transform: translateX(0);
+    opacity: 1;
+    z-index: 1;
+  }
+  .slide-left-exit-active {
+    transform: translateX(-100%);
+    transition: transform 0.6s cubic-bezier(.4,2,.6,1);
+    z-index: 1;
+  }
+
+  .slide-right-enter {
+    transform: translateX(-100%);
+    opacity: 1;
+    z-index: 2;
+  }
+  .slide-right-enter-active {
+    transform: translateX(0);
+    transition: transform 0.6s cubic-bezier(.4,2,.6,1);
+    z-index: 2;
+  }
+  .slide-right-exit {
+    transform: translateX(0);
+    opacity: 1;
+    z-index: 1;
+  }
+  .slide-right-exit-active {
+    transform: translateX(100%);
+    transition: transform 0.6s cubic-bezier(.4,2,.6,1);
+    z-index: 1;
+  }
+  /* Transparent background and invisible scrollbar for description box */
+  .description-box {
+    width: min(900px, 88vw, var(--media-frame-size, 88vw));
+    max-width: min(900px, 88vw, var(--media-frame-size, 88vw));
+    text-align: center;
+    font-size: 1.2rem;
+    color: #fff;
+    background: transparent;
+    border-radius: 12px;
+    padding: 1.2em 1.5em;
+    margin: 0 auto 0.9rem;
+    height: auto;
+    max-height: calc(18vh - (var(--media-nudge-y) * 0.4));
+    overflow-y: auto;
+    scrollbar-width: none; /* Firefox */
+    /* Lift the description slightly so it sits closer to the media */
+    transform: translateY(calc(var(--media-nudge-y) * -0.45));
+    transition: transform 180ms ease;
+  }
+.description-box::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+
+/* Fade transition for page change */
+.fade-in {
+  opacity: 1 !important;
+  transition: opacity 0.7s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+.fade-out {
+  opacity: 0 !important;
+  transition: opacity 0.7s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+.song-info {
+  color: #fff !important;
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin: 0;
+  text-align: center;
+  letter-spacing: 0.04em;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-shadow: 0 0 10px rgba(255,255,255,0.45), 0 0 22px rgba(94,194,255,0.35);
+}
+
+
+.player-section {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 90px;
+  background: #242424;
+  z-index: 100;
+  box-sizing: border-box;
+  padding: 0 32px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 32px;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: 'Cinzel', serif;
+  color: #000;
+  padding-bottom: 0;
+}
+
+.app-title {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 4.1rem);
+  left: 0;
+  right: 0;
+  z-index: 1001;
+  text-align: center;
+  color: #fff;
+  font-size: clamp(2.6rem, 4vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-shadow:
+    0 0 12px rgba(255,255,255,0.45),
+    0 0 28px rgba(94,194,255,0.32),
+    0 2px 12px rgba(0,0,0,0.18),
+    0 1px 0 #222;
+  pointer-events: none;
+}
+
+html, body, #root, .sun-god-app, .main-content-wrapper, .content-section {
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.sun-god-app {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content-section {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(6.5rem, 12vh, 9rem) 2rem calc(env(safe-area-inset-bottom, 0px) + 6rem);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Fixed .player-controls block */
+.player-controls {
+  display: flex;
+  gap: 1.6rem;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: -0.2rem;
+}
+
+.volume-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -14px; /* nudge volume button further left for alignment */
+}
+
+/* Make the volume button easier to grab and add a white glow */
+.volume-control > .player-btn {
+  position: relative; /* so the fader positioned inside will align to the icon */
+  padding: 0.6rem; /* larger touch area */
+  min-width: 56px; /* comfortable touch target */
+  min-height: 56px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.18s ease, transform 0.12s ease;
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.04); /* subtle base halo */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(255,255,255,0.05);
+  z-index: 1002; /* ensure above fader */
+}
+
+.volume-control > .player-btn img {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.volume-control > .player-btn:hover,
+.volume-control > .player-btn:focus {
+  box-shadow: 0 6px 26px rgba(0,0,0,0.5), 0 0 26px 8px rgba(255,255,255,1);
+  transform: translateY(-2px);
+}
+
+.volume-control > .player-btn:active {
+  transform: translateY(0);
+}
+
+/* Always-expand hit area: add extra invisible padding around the button
+   for small screens by increasing the container's padding. This won't
+   change visual layout but makes tapping easier. */
+.volume-control {
+  padding: 6px; /* increases touchable area without shifting layout */
+}
+
+/* Strong, accessible focus ring */
+.volume-control > .player-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 6px rgba(255,255,255,0.18), 0 8px 24px rgba(0,0,0,0.45);
+}
+
+/* Vertical pop-out volume fader (custom drawn so knob is perfectly centered) */
+.volume-fader {
+  --track-w: 4px;
+  --thumb: 13px;
+  /* Keep the pop-out short enough for mobile so it doesn't run off-screen */
+  --fader-h: clamp(52px, 9svh, 74px);
+
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  bottom: auto;
+  transform: translateX(-50%) translateY(-20px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1001;
+
+  /* container width matches knob so the knob center always aligns with the track */
+  width: var(--thumb);
+  height: var(--fader-h);
+  transition: opacity 0.25s cubic-bezier(.4,2,.6,1), transform 0.25s cubic-bezier(.4,2,.6,1);
+}
+
+.volume-fader.is-open {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-14px);
+  pointer-events: auto;
+}
+
+/* white line */
+.volume-fader::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: var(--track-w);
+  height: 100%;
+  border-radius: 999px;
+  /* Fill shrinks with volume: low volume empties the bar */
+  background: linear-gradient(
+    to top,
+    rgba(255,255,255,0.12) calc((1 - var(--vol, 1)) * 100%),
+    rgba(255,255,255,0.95) calc((1 - var(--vol, 1)) * 100%)
+  ) !important;
+  /* subtle pastel halo around the track */
+  box-shadow: 0 0 10px rgba(255,182,193,0.12), 0 0 6px rgba(255,255,255,0.08);
+  --line-alpha: 1;
+  --glow-alpha: 0.18;
+}
+
+/* centered circle (position driven by --vol, 0..1) */
+.volume-fader::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg) !important;
+  width: var(--thumb);
+  height: var(--thumb);
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  /* Dark drop shadow + stronger pastel-pink halo so the knob reads on top of the track */
+  box-shadow: 0 12px 30px rgba(0,0,0,0.72), 0 0 30px rgba(255,182,193,0.72) !important;
+  z-index: 2; /* ensure knob sits above track but below the input overlay */
+  bottom: calc(var(--vol, 1) * (var(--fader-h) - var(--thumb)));
+}
+
+/* place the track behind the knob explicitly */
+.volume-fader::before {
+  z-index: 1;
+}
+
+/* Strong centering for volume track + knob — keeps the circle visually centered on the line. */
+.volume-fader::before,
+.volume-fader::after {
+  left: 50% !important;
+  transform: translateX(-50%) rotate(180deg) !important;
+  box-sizing: border-box !important;
+}
+
+/* Expose an easy tweak variable to nudge knob horizontally if exact pixel-centering is needed. */
+:root {
+  --vol-knob-nudge: 0px;
+}
+.volume-fader::after {
+  transform: translateX(calc(-50% + var(--vol-knob-nudge))) !important;
+}
+
+/* invisible native input that handles the dragging */
+.player-controls .volume-control .volume-slider {
+  position: absolute;
+  /* center the input over the knob and make it only as wide as the knob */
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: calc(var(--thumb) * 1.8) !important;
+  height: 100% !important;
+  z-index: 4 !important;
+  opacity: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  box-sizing: content-box;
+
+  writing-mode: bt-lr;
+  -webkit-appearance: slider-vertical;
+  appearance: slider-vertical;
+  touch-action: pan-y;
+}
+
+/* ensure the native thumb dimensions are sized to the knob and hidden */
+.player-controls .volume-control .volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: calc(var(--thumb) * 1.8) !important;
+  height: calc(var(--thumb) * 1.8) !important;
+  background: transparent !important;
+  border-radius: 50% !important;
+  margin: 0 !important;
+  cursor: grab;
+}
+.player-controls .volume-control .volume-slider:active::-webkit-slider-thumb { cursor: grabbing; }
+.player-controls .volume-control .volume-slider::-moz-range-thumb { cursor: grab; }
+.player-controls .volume-control .volume-slider::-moz-range-thumb {
+  width: var(--thumb) !important;
+  height: var(--thumb) !important;
+  background: transparent !important;
+  border-radius: 50% !important;
+}
+
+/* size the native thumb to match the visible knob so touch targets line up */
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  background: transparent; /* hide native visuals, we draw the knob ourselves */
+  border-radius: 50%;
+  margin: 0;
+}
+.volume-slider::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  background: transparent;
+  border-radius: 50%;
+}
+
+
+/* Make all player control button icons white */
+.player-controls .player-btn img {
+  filter: brightness(0) invert(1);
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.player-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #ffffff;
+  padding: 0.2em 0.38em;
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.player-btn:focus,
+.player-btn:active {
+  outline: none !important;
+  box-shadow: none !important;
+  background: none !important;
+}
+
+.player-btn img {
+  display: block;
+  margin: 0;
+  padding: 0;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+
+.player-btn:hover img {
+  filter: drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 12px #437a8d);
+  transition: filter 0.2s;
+}
+
+/* Position playlist menu anchored to the slideshow/video player */
+.gallery-item.slideshow-size {
+  position: relative; /* ensure absolute children anchor here */
+}
+
+.playlist-menu {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  /* Nudge more to the left */
+  transform: translateX(calc(-50% - 22%));
+  width: min(var(--media-frame-size), 88vw);
+  background: rgba(18, 18, 18, 0.18); /* slightly stronger base */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px; /* soften corners */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  z-index: 1200;
+  padding: 0.6rem 0.8rem;
+  color: #fff;
+  font-size: 1rem;
+  min-height: 48px;
+  max-height: 50vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: stretch;
+  justify-content: flex-start;
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 8px 24px rgba(0,0,0,0.28),
+    0 0 28px rgba(94,194,255,0.24),
+    0 0 64px rgba(94,194,255,0.18);
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+/* Slightly smaller appearance when used as an anchored menu */
+.playlist-menu.anchored {
+  border-radius: 14px;
+  /* match slideshow width when anchored under slideshow */
+  width: min(var(--media-frame-size), 88vw);
+  max-width: 88vw;
+}
+
+/* Mobile / small viewport fallback: keep the menu anchored to the bottom to avoid covering content */
+@media (max-width: 640px), (max-height: 720px) {
+  .playlist-menu {
+    position: fixed;
+    left: 50%;
+    bottom: 90px;
+    top: auto;
+    transform: translateX(-50%);
+    width: min(92vw, 540px);
+    max-height: 38vh;
+  }
+}
+
+.playlist-item {
+  background: transparent;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.3em 0.5em 0.3em 1.2em;
+  text-align: left;
+  cursor: pointer;
+  font-weight: 400;
+  font-size: 1em;
+  width: 100%;
+  outline: none;
+  transition: box-shadow 0.2s ease, transform 0.1s ease;
+  text-shadow:
+    0 0 8px rgba(255,255,255,0.6),
+    0 0 18px rgba(94,194,255,0.5),
+    0 0 32px rgba(94,194,255,0.35);
+}
+
+.playlist-item:hover,
+.playlist-item:focus-visible {
+  box-shadow: 0 0 18px rgba(94, 194, 255, 0.72);
+}
+
+/* Pulsating blue glow around playlist titles on hover/focus/active */
+.playlist-item {
+  position: relative;
+  z-index: 2; /* ensure text sits above the glow */
+  /* blue animation colors (used by glowPulse keyframes) */
+  --flash1: 94 194 255;
+  --flash2: 124 214 255;
+  --flash3: 70 170 255;
+}
+.playlist-item::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  top: -10px;
+  bottom: -10px;
+  border-radius: 8px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1; /* below content, above background */
+  transition: opacity 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+  box-shadow: 0 16px 48px rgba(94,194,255,0.28), 0 0 64px rgba(94,194,255,0.18);
+  filter: drop-shadow(0 0 12px rgba(94,194,255,0.18));
+}
+.playlist-item:hover::after,
+.playlist-item:focus-visible::after,
+.playlist-item.is-active::after {
+  opacity: 1;
+  box-shadow: 0 22px 80px rgba(94,194,255,0.42), 0 0 140px rgba(94,194,255,0.3);
+  filter: drop-shadow(0 0 26px rgba(94,194,255,0.28));
+  transform: scale(1.03);
+  animation: highlightPulse 3.4s ease-in-out infinite alternate;
+}
+/* Extra immediate visual feedback in case pseudo-element is clipped: change background/text color on hover */
+.playlist-item:hover,
+.playlist-item:focus-visible {
+  background: rgba(94,194,255,0.1);
+  color: #fff;
+}
+
+.playlist-item.is-active {
+  font-weight: 700;
+  box-shadow: 0 0 22px rgba(94, 194, 255, 0.88), 0 0 32px rgba(94, 194, 255, 0.62);
+}
+
+.playlist-item:active {
+  transform: scale(0.99);
+}
+
+/* Subtle, slow pulsating glow animation reused across controls that have glows
+   Now cycles through background-inspired flash colors (--flash1/2/3). */
+@keyframes glowPulse {
+  0% {
+    transform: translateY(0);
+    box-shadow: 0 0 14px rgba(var(--flash1), 0.24), 0 0 10px rgba(var(--flash1), 0.14);
+    filter: drop-shadow(0 0 10px rgba(var(--flash1), 0.12));
+    opacity: 0.95;
+  }
+  33% {
+    transform: translateY(-1px);
+    box-shadow: 0 0 28px rgba(var(--flash2), 0.36), 0 0 14px rgba(var(--flash2), 0.2);
+    filter: drop-shadow(0 0 16px rgba(var(--flash2), 0.18));
+    opacity: 1;
+  }
+  66% {
+    transform: translateY(-0.6px);
+    box-shadow: 0 0 30px rgba(var(--flash3), 0.34), 0 0 16px rgba(var(--flash3), 0.18);
+    filter: drop-shadow(0 0 16px rgba(var(--flash3), 0.16));
+    opacity: 0.99;
+  }
+  100% {
+    transform: translateY(0);
+    box-shadow: 0 0 14px rgba(var(--flash1), 0.24), 0 0 10px rgba(var(--flash1), 0.14);
+    filter: drop-shadow(0 0 10px rgba(var(--flash1), 0.12));
+    opacity: 0.95;
+  }
+}
+
+@keyframes highlightPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 14px 40px rgba(94,194,255,0.16), 0 0 64px rgba(94,194,255,0.1);
+    filter: drop-shadow(0 0 12px rgba(94,194,255,0.14));
+    opacity: 0.25;
+  }
+  45% {
+    transform: scale(1.03);
+    box-shadow: 0 24px 88px rgba(94,194,255,0.36), 0 0 130px rgba(94,194,255,0.25);
+    filter: drop-shadow(0 0 32px rgba(94,194,255,0.32));
+    opacity: 0.95;
+  }
+  55% {
+    transform: scale(1.04);
+    box-shadow: 0 28px 96px rgba(94,194,255,0.44), 0 0 150px rgba(94,194,255,0.32);
+    filter: drop-shadow(0 0 34px rgba(94,194,255,0.34));
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 16px 52px rgba(94,194,255,0.2), 0 0 70px rgba(94,194,255,0.16);
+    filter: drop-shadow(0 0 16px rgba(94,194,255,0.18));
+    opacity: 0.3;
+  }
+}
+
+/* Apply the pulse to elements that already have a glow/box-shadow */
+.volume-control > .player-btn:hover,
+.volume-control > .player-btn:focus-visible,
+.player-btn:focus-visible,
+.playlist-menu,
+.playlist-item.is-active,
+.playlist-item:hover {
+  animation: glowPulse 3.6s ease-in-out infinite;
+}
+
+/* Animate pseudo-elements (track + knob) */
+.volume-fader::before,
+.volume-fader::after {
+  animation: glowPulse 3.6s ease-in-out infinite;
+}
+
+/* For icons that use drop-shadow filters, animate the filter to create a pulsing glow */
+.player-btn:hover img,
+.player-btn:focus img {
+  animation: glowPulse 3.6s ease-in-out infinite;
+}
+
+/* Allow customization of the pulse color per component by setting CSS vars */
+.playlist-menu { --glow-1: 0 0 12px rgba(94,194,255,0.14); --glow-2: 0 0 28px rgba(94,194,255,0.28); }
+.playlist-item.is-active { --glow-1: 0 0 14px rgba(94,194,255,0.22); --glow-2: 0 0 30px rgba(94,194,255,0.44); }
+.volume-fader::before { --glow-1: 0 0 12px rgba(255,255,255,0.12); --glow-2: 0 0 28px rgba(255,255,255,0.28); }
+.volume-fader::after { --glow-1: 0 6px 18px rgba(0,0,0,0.45), 0 0 8px rgba(255,255,255,0.18); --glow-2: 0 6px 24px rgba(0,0,0,0.45), 0 0 18px rgba(255,255,255,0.36); }
+
+  
+.gallery-box h3 {
+  color: #fff;
+  margin: 0.4rem 0 0.6rem;
+  font-size: 2.2rem;
+  font-weight: 800;
+  text-align: center;
+  width: 100%;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.18), 0 1px 0 #222;
+  line-height: 1.1;
+}
+.gallery-grid {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+.video-player-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0 0 2.5rem;
+}
+
+/* Keep slideshow/video centered (no vertical offsets) */
+.video-player-container .slideshow-stack {
+  margin-top: clamp(1rem, 2.5vh, 2.5rem);
+}
+.slideshow-stack {
+  margin: 0;
+}
+  .gallery-item {
+    margin-bottom: 0.5vw;
+    width: 90vw !important;
+    height: 90vw !important;
+    aspect-ratio: 1 / 1;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-style: italic;
+    /* box-shadow removed */
+      .gallery-item video {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .gallery-item img {
+    margin-bottom: 0.5em;
+    width: 90vw !important;
+    height: 90vw !important;
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: cover;
+    aspect-ratio: 1 / 1;
+    margin-top: 0;
+  }
+  .gallery-item video {
+    margin-bottom: 0.5em;
+      .main-content-wrapper {
+        padding-bottom: 0.5vw;
+      }
+    width: 90vw !important;
+    height: 90vw !important;
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: cover;
+    aspect-ratio: 1 / 1;
+    display: block;
+  }
+
+  @media (max-width: 600px) {
+    .gallery-item {
+      width: 90vw !important;
+      height: 90vw !important;
+      aspect-ratio: 1 / 1;
+      min-width: 0;
+      min-height: 0;
+      font-size: 1rem;
+      max-width: 90vw;
+      max-height: 90vh;
+    }
+    .gallery-item img {
+      width: 90vw !important;
+      height: 90vw !important;
+      max-width: 90vw;
+      max-height: 90vh;
+      aspect-ratio: 1 / 1;
+    }
+    .gallery-item video {
+      width: 90vw !important;
+      height: 90vw !important;
+      max-width: 90vw;
+      max-height: 90vh;
+      aspect-ratio: 1 / 1;
+    }
+    .description-box {
+      width: min(90vw, var(--media-frame-size, 90vw));
+      max-width: min(90vw, var(--media-frame-size, 90vw));
+      font-size: 1rem;
+      padding: 0.8em 0.5em;
+      height: auto;
+      max-height: 24vh;
+      margin: 0 auto 0.8rem;
+    }
+    .content-section {
+      padding: calc(env(safe-area-inset-top, 0px) + 2.6rem) 0.6rem calc(env(safe-area-inset-bottom, 0px) + 5.5rem);
+    }
+    .gallery-item.slideshow-size {
+      width: var(--media-frame-size) !important;
+      height: var(--media-frame-size) !important;
+    }
+
+    .video-player-container .slideshow-stack,
+    .slideshow-stack {
+      margin-top: clamp(1.6rem, 4vh, 3rem);
+    }
+    .player-section {
+      height: 64px;
+      padding: 0 8px;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      gap: 8px;
+      bottom: 12px !important;
+    }
+    .player-controls {
+      gap: 1rem;
+    }
+    .song-info {
+      font-size: 1.1rem;
+    }
+    .gallery-box h3 {
+      font-size: 1.2rem;
+      margin-top: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    body {
+      padding-bottom: 0;
+    }
+  }
+
+/* Fade transition for gallery images */
+.gallery-item img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  display: block;
+  opacity: 1;
+  transition: opacity 1s;
+  margin-top: 0;
+}
+.gallery-item img.fade-out {
+  opacity: 0;
+}
+.gallery-item img.fade-in {
+  opacity: 1;
+}
+
+/* Force slideshow/video frames to match sizing regardless of the global square rules */
+
+.gallery-item.slideshow-size {
+  width: var(--media-frame-size) !important;
+  height: var(--media-frame-size) !important;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* When there are no images, reserve space but show nothing */
+.slideshow-placeholder {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gallery-item.slideshow-size img,
+.gallery-item.slideshow-size video,
+.slide-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  margin-top: 0 !important;
+  background: transparent;
+}
+
+.slideshow-stack {
+  position: relative;
+  margin-top: clamp(1rem, 2.5vh, 2.5rem);
+  transform: translateY(calc(var(--media-nudge-y) + 1.2rem));
+}
+
+.slide-img {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  opacity: 0;
+  z-index: 1;
+}
+
+.slide-img.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.slide-img.fading-in {
+  animation: crossFadeIn 0.9s ease forwards;
+  z-index: 3;
+}
+
+.slide-img.fading-out {
+  animation: crossFadeOut 0.9s ease forwards;
+  z-index: 2;
+}
+
+.slide-img.idle-hidden {
+  opacity: 0;
+  z-index: 1;
+}
+
+@keyframes crossFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes crossFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.left-toggle, .right-toggle {
+  position: absolute;
+  top: 70%;
+  transform: translateY(-50%);
+  z-index: 200;
+  background: transparent;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(80, 60, 120, 0.12);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.left-toggle svg, .right-toggle svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+.left-toggle {
+  left: 16px;
+  transform: translateY(-50%);
+}
+.right-toggle {
+  right: 16px;
+  transform: translateY(-50%);
+}
+
+/* Triangle button for Next */
+.next-triangle-btn {
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 1rem;
+  display: inline-block;
+  position: relative;
+}
+.next-triangle-btn::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 8px;
+  width: 24px;
+  height: 32px;
+  background: white;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+@media (max-width: 600px) {
+  .app-title {
+    top: calc(env(safe-area-inset-top, 0px) + 3.2rem);
+  }
+
+  .main-content-wrapper {
+    min-height: 200px;
+  }
+  .left-toggle, .right-toggle {
+    width: 36px;
+    height: 36px;
+    font-size: 1.3rem;
+    left: 8px;
+    right: 8px;
+  }
+}
+.nav-hidden {
+  opacity: 0;
+  pointer-events: none;
+  top: -4rem;
+}
+
+
+
+
+:root {
+  --bg-image: url('/assets/images/background.gif');
+  --bg-image-next: var(--bg-image);
+
+  /* Visual nudge for slideshow/video + audio controls (larger = lower). */
+  --media-nudge-y: clamp(0.75rem, 4vh, 3.5rem);
+
+  /* Background-derived flash colors (RGB triplets) used for pulsing glows */
+  --flash1: 255 159 122; /* warm peach */
+  --flash2: 94 194 255;  /* teal / sky */
+  --flash3: 127 227 199; /* turquoise */
+
+  /* Consistent spacing between media frame and text/controls. */
+  --below-media-gap: clamp(0.75rem, 1.8vh, 1.4rem);
+
+  /* Shared frame size for slideshow + video (stable across devices). */
+  --media-frame-size: min(940px, 90vw, 72vh);
+}
+
+@supports (height: 100svh) {
+  :root {
+    --media-nudge-y: clamp(0.75rem, 4vh, 3.5rem);
+    --below-media-gap: clamp(0.75rem, 1.8svh, 1.4rem);
+    --media-frame-size: min(940px, 90vw, 72svh);
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --media-frame-size: min(92vw, 70vh);
+  }
+}
+
+@supports (height: 100svh) {
+  @media (max-width: 600px) {
+    :root {
+      --media-frame-size: min(92vw, 70svh);
+    }
+  }
+}
+
+body, html, #root, .sun-god-app, .main-content-wrapper, .content-section {
+  overflow: hidden;
+  width: 100vw;
+  min-height: 100vh;
+  height: 100vh;
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--bg-image) center center / cover no-repeat fixed;
+  animation: none;
+  filter: none;
+  opacity: 1;
+  box-shadow: none;
+}
+
+body.bg-fading::after {
+  opacity: 1;
+}
+
+/* Remove any duplicate or orphaned body::before blocks below this line */
+
+
+@keyframes vividCosmicGradientMove {
+  0% {
+    background-position: 0% 50%, 100% 50%;
+  }
+  25% {
+    background-position: 50% 60%, 80% 40%;
+  }
+  50% {
+    background-position: 100% 50%, 0% 60%;
+  }
+  75% {
+    background-position: 60% 40%, 20% 80%;
+  }
+  100% {
+    background-position: 0% 50%, 100% 50%;
+  }
+}
+
+@keyframes vividCosmicGradientMove2 {
+  0% {
+    background-position: 100% 50%, 0% 50%;
+  }
+  25% {
+    background-position: 60% 40%, 20% 80%;
+  }
+  50% {
+    background-position: 0% 60%, 100% 40%;
+  }
+  75% {
+    background-position: 80% 80%, 50% 20%;
+  }
+  100% {
+    background-position: 100% 50%, 0% 50%;
+  }
+}
+
+@keyframes vividRotateGradient {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+@keyframes rotateGradient {
+  0% {
+    --gradient-angle: 135deg;
+  }
+  25% {
+    --gradient-angle: 225deg;
+  }
+  50% {
+    --gradient-angle: 315deg;
+  }
+  75% {
+    --gradient-angle: 45deg;
+  }
+  100% {
+    --gradient-angle: 135deg;
+  }
+}
+
+@keyframes cosmicGradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+.sun-god-app, .main-content-wrapper, .content-section, .gallery-box {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.gallery-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 0;
+}
+
+/* Tighter spacing: move player control icons closer together (closer to the volume button) */
+.player-controls {
+  gap: 0.8rem !important;
+  column-gap: 0.8rem !important;
+  row-gap: 0.8rem !important;
+}
+
+/* Nudge the entire control row slightly to the right */
+.player-controls {
+  transform: translateX(22px) !important;
+}
+
+/* Strong override: place anchored playlist further left (higher specificity) */
+.gallery-item.slideshow-size > .playlist-menu.anchored {
+  position: absolute !important;
+  left: 16px !important; /* moved slightly left as requested */
+  top: 0 !important; /* align the menu's top with the slideshow top */
+  right: auto !important;
+  transform: none !important;
+  max-width: 66vw !important;
+  z-index: 2200 !important;
+  box-shadow: 0 12px 56px rgba(0,0,0,0.5), 0 0 56px rgba(255,182,193,0.18) !important;
+}
+
+/* Emergency global override: force playlist to the left edge (small inset)
+   This covers cases where the element isn't nested under `.gallery-item.slideshow-size`. */
+.playlist-menu.anchored {
+  position: absolute !important;
+  left: 16px !important; /* nudged slightly left */
+  right: auto !important;
+  transform: none !important;
+  margin-left: 0 !important;
+  max-width: 66vw !important;
+  z-index: 9999 !important;
+}
+
+
+
+/* Override: nudge the anchored playlist more to the left and ensure visibility */
+.playlist-menu.anchored {
+  left: 16px !important;
+  transform: translateX(0) !important;
+  max-width: 70vw !important;
+  /* stronger shadow + pastel-pink halo so glow isn't clipped visually */
+  box-shadow: 0 8px 40px rgba(0,0,0,0.35), 0 0 40px rgba(255,182,193,0.12) !important;
+  z-index: 1400 !important;
+}
+
+/* Pop-out bottom: force playlist to appear fixed at the bottom center of the window */
+.playlist-menu.anchored {
+  position: fixed !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 64px) !important;
+  top: auto !important;
+  width: min(92vw, 640px) !important;
+  max-height: 38vh !important;
+  border-radius: 12px !important;
+  margin: 0 auto !important;
+  z-index: 99999 !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* Local tweak: make the pop-out shorter and sit lower (under the player controls) */
+.playlist-menu.anchored {
+	bottom: calc(env(safe-area-inset-bottom, 0px) + 12px) !important; /* move lower toward the bottom */
+	max-height: 20vh !important; /* shorter height so it doesn't extend upward as far */
+	padding-bottom: 0.5rem !important;
+	overflow-y: auto !important;
+}
+
+/* Invisible (but usable) scrollbar for the playlist pop-out */
+.playlist-menu.anchored {
+  -ms-overflow-style: none !important; /* IE 10+ */
+  scrollbar-width: none !important; /* Firefox */
+}
+.playlist-menu.anchored::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+}
+
+

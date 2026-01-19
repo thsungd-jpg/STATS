@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2026-01-13T01:33:52.759Z",
+  "images": [
+    "/assets/images/DON'T%20MAKE%20SENSE.png",
+    "/assets/images/DONE%20UP.png",
+    "/assets/images/DRYVN.png",
+    "/assets/images/VEGAS%20Airport.png",
+    "/assets/images/WATCH!.png",
+    "/assets/images/WAVV.png"
+  ],
+  "backgroundImages": [
+    "/assets/images/background.gif"
+  ],
+  "audio": [
+    "/assets/audio/THESUNGOD%20-%20DONE%20UP%20(MAD).wav",
+    "/assets/audio/THESUNGOD%20-%20KIKI%20(WHT%20IT%20LOOK%20LK).wav",
+    "/assets/audio/THESUNGOD%20-%20Watch!%20(mastered).wav",
+    "/assets/audio/THESUNGOD%20-%20WAV.wav",
+    "/assets/audio/THESUNGOD%20-%20WEAPONS.wav"
+  ],
+  "videos": [],
+  "text": [
+    "/assets/text/DESCRIPTION.rtf",
+    "/assets/text/TITLE.txt"
+  ]
+}
